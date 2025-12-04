@@ -11,21 +11,20 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: "Catálogo de Servicios Cineplanet",
+  title: "Cineplanet",
   description: "Descubre todos los servicios que Cineplanet ofrece: Core, Corporativos y Tecnológicos",
-  generator: "v0.app",
   icons: {
     icon: [
       {
-        url: "/icon-light-32x32.png",
+        url: "/Cineplanet_logo_actual.svg",
         media: "(prefers-color-scheme: light)",
       },
       {
-        url: "/icon-dark-32x32.png",
+        url: "/Cineplanet_logo_actual.svg",
         media: "(prefers-color-scheme: dark)",
       },
       {
-        url: "/icon.svg",
+        url: "/Cineplanet_logo_actual.svg",
         type: "image/svg+xml",
       },
     ],

@@ -3,6 +3,7 @@
 import ScrollReveal from "@/components/scroll-reveal"
 import { motion } from "framer-motion"
 import Link from "next/link"
+import Image from "next/image"
 import { ArrowLeft } from "lucide-react"
 
 export default function MarketingPage() {
@@ -90,9 +91,14 @@ export default function MarketingPage() {
                                 whileHover={{ scale: 1.02 }}
                                 transition={{ type: "spring", stiffness: 300 }}
                             >
-                                <div className="aspect-video bg-gradient-to-br from-[#000000] to-[#1a1a1a] rounded-3xl flex items-center justify-center shadow-2xl border-4 border-gray-800">
-                                    <span className="text-6xl">🎬</span>
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-3xl"></div>
+                                <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl border-4 border-gray-800">
+                                    <Image
+                                        src="/mark1.webp"
+                                        alt="Publicidad en Pantalla"
+                                        fill
+                                        className="object-cover"
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                                 </div>
                             </motion.div>
                         </ScrollReveal>
@@ -110,8 +116,13 @@ export default function MarketingPage() {
                                 whileHover={{ scale: 1.02 }}
                                 transition={{ type: "spring", stiffness: 300 }}
                             >
-                                <div className="aspect-video bg-gradient-to-br from-[#003D7A]/20 to-[#00A3E0]/20 rounded-3xl flex items-center justify-center shadow-2xl">
-                                    <span className="text-6xl">🏢</span>
+                                <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl">
+                                    <Image
+                                        src="/mark2.jpg"
+                                        alt="Publicidad en Lobby"
+                                        fill
+                                        className="object-cover"
+                                    />
                                 </div>
                             </motion.div>
                         </ScrollReveal>
@@ -193,8 +204,13 @@ export default function MarketingPage() {
                                 whileHover={{ scale: 1.02 }}
                                 transition={{ type: "spring", stiffness: 300 }}
                             >
-                                <div className="aspect-video bg-gradient-to-br from-[#FFD700]/20 to-[#E91E8C]/20 rounded-3xl flex items-center justify-center shadow-2xl">
-                                    <span className="text-6xl">🍿</span>
+                                <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl">
+                                    <Image
+                                        src="/mark3.jpg"
+                                        alt="Elementos Corpóreos"
+                                        fill
+                                        className="object-cover"
+                                    />
                                 </div>
                             </motion.div>
                         </ScrollReveal>
@@ -212,8 +228,13 @@ export default function MarketingPage() {
                                 whileHover={{ scale: 1.02 }}
                                 transition={{ type: "spring", stiffness: 300 }}
                             >
-                                <div className="aspect-video bg-gradient-to-br from-[#00A3E0]/20 to-[#003D7A]/20 rounded-3xl flex items-center justify-center shadow-2xl">
-                                    <span className="text-6xl">💻</span>
+                                <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl">
+                                    <Image
+                                        src="/mark4.jpg"
+                                        alt="Publicidad Digital"
+                                        fill
+                                        className="object-cover"
+                                    />
                                 </div>
                             </motion.div>
                         </ScrollReveal>

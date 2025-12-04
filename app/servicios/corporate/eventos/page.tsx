@@ -3,6 +3,7 @@
 import ScrollReveal from "@/components/scroll-reveal"
 import { motion } from "framer-motion"
 import Link from "next/link"
+import Image from "next/image"
 import { ArrowLeft } from "lucide-react"
 
 export default function EventosPage() {
@@ -90,8 +91,13 @@ export default function EventosPage() {
                                 whileHover={{ scale: 1.02 }}
                                 transition={{ type: "spring", stiffness: 300 }}
                             >
-                                <div className="aspect-video bg-gradient-to-br from-[#E91E8C]/20 to-[#003D7A]/20 rounded-3xl flex items-center justify-center shadow-2xl">
-                                    <span className="text-6xl">🎮</span>
+                                <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl">
+                                    <Image
+                                        src="/torneo1v1.jpg"
+                                        alt="Torneos y Competencias Gaming"
+                                        fill
+                                        className="object-cover"
+                                    />
                                 </div>
                             </motion.div>
                         </ScrollReveal>
@@ -109,8 +115,13 @@ export default function EventosPage() {
                                 whileHover={{ scale: 1.02 }}
                                 transition={{ type: "spring", stiffness: 300 }}
                             >
-                                <div className="aspect-video bg-gradient-to-br from-[#FFD700]/20 to-[#003D7A]/20 rounded-3xl flex items-center justify-center shadow-2xl">
-                                    <span className="text-6xl">🚀</span>
+                                <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl">
+                                    <Image
+                                        src="/eventos2.jpg"
+                                        alt="Lanzamientos de Producto"
+                                        fill
+                                        className="object-cover"
+                                    />
                                 </div>
                             </motion.div>
                         </ScrollReveal>
@@ -192,8 +203,13 @@ export default function EventosPage() {
                                 whileHover={{ scale: 1.02 }}
                                 transition={{ type: "spring", stiffness: 300 }}
                             >
-                                <div className="aspect-video bg-gradient-to-br from-[#00A3E0]/20 to-[#003D7A]/20 rounded-3xl flex items-center justify-center shadow-2xl">
-                                    <span className="text-6xl">💼</span>
+                                <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl">
+                                    <Image
+                                        src="/eventos3.jpg"
+                                        alt="Reuniones Corporativas"
+                                        fill
+                                        className="object-cover"
+                                    />
                                 </div>
                             </motion.div>
                         </ScrollReveal>

@@ -130,7 +130,7 @@ export const SERVICES_DATA: ServicesData = {
                 image: "/birthday-party-kids-celebration-themes.jpg",
                 features: ["Sala exclusiva privada", "Combos especiales incluidos", "Videojuegos opcionales", "Saludo personalizado", "Decoración temática", "Fotografías del evento"],
                 stats: ["Desde 15 personas", "Paquetes personalizables", "Atención dedicada"],
-                href: "#" // To be implemented
+                href: "/servicios/corporate/planet-fiesta"
             },
             {
                 id: 9,
@@ -154,7 +154,7 @@ export const SERVICES_DATA: ServicesData = {
                 image: "/employee-benefits-rewards-program.jpg",
                 features: ["Entradas a precios especiales", "Combos con descuento", "Acceso preferencial", "Facturación mensual", "Gestión online", "Reportes de uso"],
                 stats: ["50K+ colaboradores", "20-30% descuento", "50+ empresas"],
-                href: "#" // To be implemented
+                href: "/servicios/corporate/at-work"
             },
         ],
     },
@@ -185,7 +185,7 @@ export const SERVICES_DATA: ServicesData = {
                 image: "/web-application-dashboard-technology.jpg",
                 features: ["Compra de entradas", "Compra de combos", "Servicios corporativos", "Blog de cine", "Soporte en línea", "Responsive design", "SSL encryption"],
                 stats: ["1M+ visitas/mes", "Disponible 24/7", "99.9% uptime"],
-                href: "#" // To be implemented
+                href: "/servicios/digital/web-cineplanet"
             },
         ],
     },

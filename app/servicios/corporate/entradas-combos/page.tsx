@@ -3,6 +3,7 @@
 import ScrollReveal from "@/components/scroll-reveal"
 import { motion } from "framer-motion"
 import Link from "next/link"
+import Image from "next/image"
 import { ArrowLeft } from "lucide-react"
 
 export default function EntradasCombosPage() {
@@ -90,8 +91,13 @@ export default function EntradasCombosPage() {
                                 whileHover={{ scale: 1.02 }}
                                 transition={{ type: "spring", stiffness: 300 }}
                             >
-                                <div className="aspect-video bg-gradient-to-br from-[#003D7A]/20 to-[#00A3E0]/20 rounded-3xl flex items-center justify-center shadow-2xl">
-                                    <span className="text-6xl">🤝</span>
+                                <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl">
+                                    <Image
+                                        src="/incen1.jpg"
+                                        alt="Incentivos Laborales"
+                                        fill
+                                        className="object-cover"
+                                    />
                                 </div>
                             </motion.div>
                         </ScrollReveal>
@@ -109,8 +115,13 @@ export default function EntradasCombosPage() {
                                 whileHover={{ scale: 1.02 }}
                                 transition={{ type: "spring", stiffness: 300 }}
                             >
-                                <div className="aspect-video bg-gradient-to-br from-[#E91E8C]/20 to-[#FFD700]/20 rounded-3xl flex items-center justify-center shadow-2xl">
-                                    <span className="text-6xl">🎁</span>
+                                <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl">
+                                    <Image
+                                        src="/cinema-combo-deals-special-offers.jpg"
+                                        alt="Fidelización de Clientes"
+                                        fill
+                                        className="object-cover"
+                                    />
                                 </div>
                             </motion.div>
                         </ScrollReveal>

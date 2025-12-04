@@ -3,6 +3,7 @@
 import ScrollReveal from "@/components/scroll-reveal"
 import { motion } from "framer-motion"
 import Link from "next/link"
+import Image from "next/image"
 import { ArrowLeft } from "lucide-react"
 
 export default function AppCineplanetPage() {
@@ -110,6 +111,28 @@ export default function AppCineplanetPage() {
                             </motion.div>
                         </ScrollReveal>
                     </div>
+                </div>
+            </section>
+
+            {/* Promo Image Section */}
+            <section className="py-20 bg-white">
+                <div className="container mx-auto px-4">
+                    <ScrollReveal>
+                        <motion.div
+                            className="relative w-full max-w-md mx-auto rounded-3xl shadow-2xl overflow-hidden"
+                            whileHover={{ scale: 1.02 }}
+                            transition={{ type: "spring", stiffness: 300 }}
+                        >
+                            <div className="aspect-[4/5] relative">
+                                <Image
+                                    src="/app-cineplanet-promo.png"
+                                    alt="App Cineplanet Promo"
+                                    fill
+                                    className="object-cover"
+                                />
+                            </div>
+                        </motion.div>
+                    </ScrollReveal>
                 </div>
             </section>
 
