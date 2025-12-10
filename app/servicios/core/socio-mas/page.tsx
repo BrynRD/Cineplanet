@@ -51,7 +51,7 @@ export default function SocioMasPage() {
         {
             name: "Socio Black",
             level: "60 visitas a más",
-            card: "/Card-black.png",
+            card: "/card-black.png",
             color: "#000000",
             benefits: [
                 "Lunes y Miércoles precio Martes (2D, 3D, Prime)",
