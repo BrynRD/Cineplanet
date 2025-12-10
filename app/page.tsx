@@ -33,7 +33,7 @@ const _OLD_SERVICES_DATA = {
           "Explora nuestra completa selección de dulces, bebidas y snacks en todos nuestros locales. Desde clásicas palomitas hasta opciones gourmet. Combos diseñados para toda la familia.",
         icon: "🍿",
         image: "/cinema-popcorn-snacks-candy-premium.jpg",
-        features: ["Palomitas frescas", "Bebidas heladas", "Dulces importados", "Combos familiares",  ],
+        features: ["Palomitas frescas", "Bebidas heladas", "Dulces importados", "Combos familiares",],
         stats: ["50+ productos", "Recetas caseras", "En todos los cines"],
       },
       {
@@ -282,18 +282,26 @@ export default function Home() {
     <main className="min-h-screen bg-white">
       <Header />
 
-      {/* Hero Minimalista */}
-      <section className="pt-32 pb-20 bg-white">
-        <div className="container mx-auto px-4 text-center max-w-5xl">
+      {/* Hero Minimalista con gradiente sutil */}
+      <section className="relative pt-40 pb-28 bg-gradient-to-b from-gray-50/50 to-white overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(0,61,122,0.03),transparent_50%)]" />
+        <div className="container mx-auto px-4 text-center max-w-6xl relative z-10">
           <ScrollReveal>
-            <div className="inline-block px-4 py-2 bg-[#003D7A]/10 text-[#003D7A] rounded-full text-sm font-semibold mb-6">
+            <motion.div 
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#003D7A]/10 to-[#00A3E0]/10 backdrop-blur-sm text-[#003D7A] rounded-full text-sm font-semibold mb-8 border border-[#003D7A]/10"
+              whileHover={{ scale: 1.05 }}
+            >
+              <span className="w-2 h-2 rounded-full bg-[#00A3E0] animate-pulse" />
               Catálogo de Servicios
-            </div>
-            <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold mb-8 text-[#003D7A] leading-tight">
+            </motion.div>
+            <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold mb-8 bg-gradient-to-br from-[#003D7A] via-[#004A8C] to-[#00A3E0] bg-clip-text text-transparent leading-tight">
               Servicios Cineplanet
             </h1>
-            <p className="text-2xl md:text-3xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
-              Explora todos nuestros servicios: venta de entradas, dulcería, eventos corporativos y soluciones digitales.
+            <p className="text-xl md:text-2xl text-gray-600 mb-6 max-w-4xl mx-auto leading-relaxed font-light">
+              Explora todos nuestros servicios: venta de entradas, dulcería, eventos corporativos, soluciones digitales y gestión tecnológica.
+            </p>
+            <p className="text-base text-gray-500 max-w-2xl mx-auto">
+              Haz clic en cualquier servicio para conocer más detalles
             </p>
           </ScrollReveal>
         </div>
@@ -302,80 +310,128 @@ export default function Home() {
       {/* Servicios por Categoría */}
       <div className="container mx-auto px-4 pb-32">
         {Object.entries(SERVICES_DATA).map(([key, category], categoryIndex) => {
-          const sectionId = key === 'core' ? 'servicios-core' : key === 'corporate' ? 'servicios-corporativos' : 'servicios-digitales';
+          const sectionId = key === 'core' ? 'servicios-core' :
+            key === 'corporate' ? 'servicios-corporativos' :
+              key === 'digital' ? 'servicios-digitales' :
+                'servicios-ti';
           return (
-          <section key={key} id={sectionId} className="mb-32 scroll-mt-24">
-            <ScrollReveal delay={categoryIndex * 0.1}>
-              <div className="mb-12 text-center">
-                <h2 className="text-4xl lg:text-5xl font-bold mb-4 text-[#003D7A]">
-                  {category.title}
-                </h2>
-                <p className="text-xl text-gray-600 max-w-2xl mx-auto">{category.description}</p>
-              </div>
-            </ScrollReveal>
+            <section key={key} id={sectionId} className="mb-40 scroll-mt-24">
+              <ScrollReveal delay={categoryIndex * 0.1}>
+                <div className="mb-16 text-center relative">
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gray-100/50 to-transparent h-px top-0" />
+                  <motion.div
+                    className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold mb-4 border"
+                    style={{ 
+                      backgroundColor: `${category.color}10`,
+                      color: category.color,
+                      borderColor: `${category.color}20`
+                    }}
+                    whileHover={{ scale: 1.05 }}
+                  >
+                    {key.toUpperCase()}
+                  </motion.div>
+                  <h2 className="text-5xl lg:text-6xl font-bold mb-5 text-[#003D7A] tracking-tight">
+                    {category.title}
+                  </h2>
+                  <p className="text-lg text-gray-600 max-w-2xl mx-auto font-light">{category.description}</p>
+                </div>
+              </ScrollReveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-              {category.services.map((service, index) => (
-                <ScrollReveal key={service.id} delay={index * 0.08}>
-                  <Link href={service.href}>
-                    <motion.div
-                      className="group relative bg-white rounded-2xl p-8 border border-gray-200 hover:border-transparent transition-all duration-300 h-full cursor-pointer"
-                      style={{
-                        boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
-                      }}
-                      whileHover={{
-                        boxShadow: `0 20px 40px ${category.color}15`,
-                        y: -8,
-                      }}
-                      transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    >
-                      {/* Icono */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+                {category.services.map((service, index) => (
+                  <ScrollReveal key={service.id} delay={index * 0.08}>
+                    <Link href={service.href}>
                       <motion.div
-                        className="text-6xl mb-6 inline-block"
-                        whileHover={{ scale: 1.1, rotate: 5 }}
-                        transition={{ type: "spring", stiffness: 400 }}
-                      >
-                        {service.icon}
-                      </motion.div>
-
-                      {/* Título */}
-                      <h3
-                        className="text-2xl font-bold mb-4 group-hover:text-[#003D7A] transition-colors"
-                        style={{ color: category.color }}
-                      >
-                        {service.title}
-                      </h3>
-
-                      {/* Descripción */}
-                      <p className="text-gray-600 leading-relaxed mb-6 text-lg">
-                        {service.description}
-                      </p>
-
-                      {/* CTA */}
-                      <motion.div
-                        className="inline-flex items-center gap-2 text-sm font-semibold"
-                        style={{ color: category.color }}
-                        initial={{ opacity: 0.7, x: 0 }}
-                        whileHover={{ opacity: 1, x: 5 }}
-                      >
-                        Ver detalles
-                        <span>→</span>
-                      </motion.div>
-
-                      {/* Hover gradient border */}
-                      <div
-                        className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                        className="group relative bg-white rounded-3xl p-8 border border-gray-100 hover:border-transparent transition-all duration-500 h-full cursor-pointer overflow-hidden"
                         style={{
-                          background: `linear-gradient(135deg, ${category.color}15, ${category.color}05)`,
+                          boxShadow: "0 1px 3px rgba(0,0,0,0.02)",
                         }}
-                      />
-                    </motion.div>
-                  </Link>
-                </ScrollReveal>
-              ))}
-            </div>
-          </section>
-        )})
+                        whileHover={{
+                          boxShadow: `0 24px 48px ${category.color}12`,
+                          y: -12,
+                        }}
+                        transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                      >
+                        {/* Gradiente decorativo superior */}
+                        <div 
+                          className="absolute top-0 left-0 right-0 h-1 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                          style={{
+                            background: `linear-gradient(90deg, ${category.color}, transparent)`,
+                          }}
+                        />
+
+                        {/* Icono con fondo circular sutil */}
+                        <div className="relative mb-6">
+                          <div 
+                            className="absolute inset-0 rounded-full blur-2xl opacity-0 group-hover:opacity-20 transition-opacity duration-500"
+                            style={{ backgroundColor: category.color }}
+                          />
+                          <motion.div
+                            className="text-6xl inline-block relative z-10"
+                            whileHover={{ scale: 1.15, rotate: 8 }}
+                            transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                          >
+                            {service.icon}
+                          </motion.div>
+                        </div>
+
+                        {/* Badge de stats (opcional) */}
+                        {service.stats && service.stats.length > 0 && (
+                          <div 
+                            className="absolute top-6 right-6 px-3 py-1 rounded-full text-xs font-medium backdrop-blur-sm"
+                            style={{
+                              backgroundColor: `${category.color}15`,
+                              color: category.color,
+                            }}
+                          >
+                            {service.stats[0]}
+                          </div>
+                        )}
+
+                        {/* Título */}
+                        <h3
+                          className="text-2xl font-bold mb-3 group-hover:text-[#003D7A] transition-colors leading-tight"
+                          style={{ color: category.color }}
+                        >
+                          {service.title}
+                        </h3>
+
+                        {/* Descripción */}
+                        <p className="text-gray-600 leading-relaxed mb-6 text-base font-light">
+                          {service.description}
+                        </p>
+
+                        {/* CTA con arrow animado */}
+                        <motion.div
+                          className="inline-flex items-center gap-2 text-sm font-semibold"
+                          style={{ color: category.color }}
+                          initial={{ opacity: 0.7, x: 0 }}
+                          whileHover={{ opacity: 1, x: 5 }}
+                        >
+                          Ver detalles
+                          <motion.span
+                            animate={{ x: [0, 4, 0] }}
+                            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                          >
+                            →
+                          </motion.span>
+                        </motion.div>
+
+                        {/* Hover gradient overlay */}
+                        <div
+                          className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                          style={{
+                            background: `radial-gradient(circle at top right, ${category.color}08, transparent 70%)`,
+                          }}
+                        />
+                      </motion.div>
+                    </Link>
+                  </ScrollReveal>
+                ))}
+              </div>
+            </section>
+          )
+        })
         }
       </div>
 

@@ -30,6 +30,7 @@ export default function Header() {
             { label: "Servicios Core", href: "/#servicios-core" },
             { label: "Servicios Corporativos", href: "/#servicios-corporativos" },
             { label: "Servicios Digitales", href: "/#servicios-digitales" },
+            { label: "Gestión de TI", href: "/#servicios-ti" },
             { label: "Contacto", href: "#contacto" }
           ].map((item, index) => (
             <a
